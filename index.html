@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Music Playlist UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="player-app">
+    <section class="now-playing" aria-label="Now Playing">
+      <div class="cover-wrap">
+        <!-- Use the SVG placeholder in assets/; replace with real cover images as needed -->
+        <img src="assets/cover-placeholder.svg" alt="Cover" id="cover" class="cover" />
+      </div>
+      <div class="track-info">
+        <h2 id="title">Title</h2>
+        <p id="artist">Artist</p>
+        <div class="time-row">
+          <span id="current-time">0:00</span>
+          <div class="progress-wrap" id="progress-wrap" aria-label="Progress bar" role="slider" tabindex="0">
+            <div class="progress" id="progress"></div>
+          </div>
+          <span id="duration">0:00</span>
+        </div>
+        <div class="controls">
+          <button id="prev" title="Previous" aria-label="Previous">⏮</button>
+          <button id="play" title="Play" aria-label="Play">▶️</button>
+          <button id="next" title="Next" aria-label="Next">⏭</button>
+          <button id="shuffle" title="Shuffle" aria-label="Shuffle">🔀</button>
+          <button id="repeat" title="Repeat" aria-label="Repeat">🔁</button>
+          <div class="volume">
+            <label for="volume-range" class="sr-only">Volume</label>
+            <input id="volume-range" type="range" min="0" max="1" step="0.01" value="1" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="playlist" aria-label="Playlist">
+      <h3>Playlist</h3>
+      <ul id="playlist">
+        <!-- Songs will be inserted here by script.js -->
+      </ul>
+    </aside>
+  </main>
+
+  <!-- preload=auto helps the browser buffer audio so playback starts smoothly when served over HTTP -->
+  <audio id="audio" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
